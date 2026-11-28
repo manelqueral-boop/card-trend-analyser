@@ -19,17 +19,16 @@ def main() -> None:
             connection.execute(
                 """
                 CREATE TABLE cards (
-                    ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    cardmarketID INTEGER PRIMARY KEY NOT NULL,
                     name TEXT NOT NULL,
-                    expansionID INTEGER NOT NULL,
-                    cardmarketID INTEGER NOT NULL
+                    expansionID INTEGER NOT NULL
                 )
                 """
             )
             connection.executemany(
-                "INSERT INTO cards (name, expansionID, cardmarketID) VALUES (?, ?, ?)",
+                "INSERT INTO cards (cardmarketID, name, expansionID) VALUES (?, ?, ?)",
                 (
-                    (product["name"], product["idExpansion"], product["idProduct"])
+                    (product["idProduct"], product["name"], product["idExpansion"])
                     for product in products
                 ),
             )
