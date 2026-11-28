@@ -1,2 +1,29 @@
 # card-trend-analyser
 Personal project to track the prices of several TCG prices across cardmarket to determine the benefit margin between low and trending price.
+
+## Local development
+
+Use Node.js 24.15 or later in the 24.x series, Python 3.14, and uv. If you use the repository-local Node.js installation, prepend its bin directory in each frontend terminal.
+
+```powershell
+$env:Path = "$(Resolve-Path .dev-tools\node_modules\.bin);$env:Path"
+```
+
+From the repository root, install the dependencies in PowerShell.
+
+```powershell
+uv venv --python 3.14 .venv
+uv pip install --python .venv\Scripts\python.exe -r src/backend/requirements.txt
+npm.cmd --prefix src/frontend ci
+```
+
+Run the backend and frontend in separate terminals from the repository root.
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn main:app --app-dir src/backend/app --reload
+npm.cmd --prefix src/frontend start
+```
+
+Open http://localhost:4200 and click **Test api**. The Angular dev server proxies `GET /healthCheck` to FastAPI on port 8000. A successful request displays `Api is working`.
+
+Run `npm.cmd --prefix src/frontend run build` to check the production frontend build.

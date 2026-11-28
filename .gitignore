@@ -1,0 +1,4 @@
+data/*
+/.dev-tools/
+/.venv/
+__pycache__/

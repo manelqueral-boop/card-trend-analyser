@@ -1,0 +1,10 @@
+main {
+  max-width: 40rem;
+  margin: 5rem auto;
+  padding: 0 1.25rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.5rem 0.9rem;
+}
