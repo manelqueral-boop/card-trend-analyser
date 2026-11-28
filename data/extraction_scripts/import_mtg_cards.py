@@ -15,18 +15,23 @@ def main() -> None:
     with closing(sqlite3.connect(database)) as connection:
         with connection:
             connection.execute("BEGIN")
+            connection.execute("DROP TABLE IF EXISTS cards")
             connection.execute(
                 """
                 CREATE TABLE cards (
                     ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
                     name TEXT NOT NULL,
-                    expansionID INTEGER NOT NULL
+                    expansionID INTEGER NOT NULL,
+                    cardmarketID INTEGER NOT NULL
                 )
                 """
             )
             connection.executemany(
-                "INSERT INTO cards (name, expansionID) VALUES (?, ?)",
-                ((product["name"], product["idExpansion"]) for product in products),
+                "INSERT INTO cards (name, expansionID, cardmarketID) VALUES (?, ?, ?)",
+                (
+                    (product["name"], product["idExpansion"], product["idProduct"])
+                    for product in products
+                ),
             )
 
     print(f"Imported {len(products)} cards into {database}.")
