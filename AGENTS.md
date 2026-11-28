@@ -28,12 +28,16 @@ card-analyser/
 │       └── app/
 │           └── main.py
 └── data/
-    ├── mtg/
-    └── riftbound/
-    └── game/...
+    ├── cards.sqlite
+     ├── mtg/
+         ├── mtg_cards.json
+         ├── mtg_expansions.json
+     ├── rifbtound/
+         ├── riftbound_cards.json
 
 Src contains the related source code, divided into frontend and backend.
- Data only stores the fetched prices from Cardmarket and is refreshed daily but is ignored for github. It is divided into subdirectories containing prices for separate card games such as MTG and riftbound among others.
+Data contains a single sqlite database with a card catalog with the prices obtained.
+
 
 ## Build, Test, and Development Commands
 
