@@ -4,7 +4,96 @@ main {
   padding: 0 1.25rem;
 }
 
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+input,
 button {
   font: inherit;
+  box-sizing: border-box;
+  width: 100%;
   padding: 0.5rem 0.9rem;
+}
+
+table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  padding: 0.5rem 0.9rem;
+}
+
+td {
+  padding: 0;
+  border-top: 1px solid #8885;
+}
+
+button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+button:hover,
+button:focus-visible {
+  background: #8882;
+}
+
+.search-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-controls input {
+  min-width: 0;
+}
+
+.search-prices {
+  width: auto;
+  flex-shrink: 0;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+}
+
+.search-prices:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.price-table caption {
+  text-align: left;
+  font-weight: 600;
+}
+
+.price-table tbody :is(th, td) {
+  padding: 0.5rem 0.9rem;
+  border-top: 1px solid #8885;
+}
+
+.price-difference {
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+}
+
+.price-positive {
+  background-color: #dcfce7;
+  color: #14532d;
+}
+
+.price-negative {
+  background-color: #fee2e2;
+  color: #7f1d1d;
+}
+
+.price-neutral {
+  background-color: #dbeafe;
+  color: #1e3a8a;
 }

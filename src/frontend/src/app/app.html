@@ -1,5 +1,88 @@
 <main>
   <h1>Card Trend Analyser</h1>
-  <button type="button" [disabled]="checking()" (click)="testApi()">Test api</button>
-  <p role="status">{{ message() }}</p>
+  <label for="card-search">Card name</label>
+  <div class="search-controls">
+    <input
+      #searchInput
+      id="card-search"
+      type="search"
+      placeholder="Start typing a card name"
+      autocomplete="off"
+      maxlength="200"
+      [value]="input()"
+      (input)="search(searchInput.value)"
+    />
+    <button
+      class="search-prices"
+      type="button"
+      [disabled]="selectedCardId() === null || loadingPrices()"
+      (click)="searchPrices()"
+    >
+      Search prices
+    </button>
+  </div>
+  @if (suggestions().length) {
+    <table>
+      <thead>
+        <tr><th scope="col">Suggested cards</th></tr>
+      </thead>
+      <tbody>
+        @for (card of suggestions(); track card.cardmarketID) {
+          <tr>
+            <td>
+              <button type="button" (click)="select(card); searchInput.focus()">{{ card.label }}</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+  <p role="status">{{ status() }}</p>
+  <p role="status">{{ priceStatus() }}</p>
+  @if (prices(); as cardPrices) {
+    @let difference = priceDifference();
+    @let percentage = difference?.percentage ?? null;
+    <table class="price-table">
+      <caption>Prices for {{ input() }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Price</th>
+          <th scope="col">Regular</th>
+          <th scope="col">Foil</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (metric of priceMetrics; track metric.key) {
+          @let comparisonRow = metric.key === 'low' || metric.key === 'trend';
+          <tr
+            [class.price-positive]="comparisonRow && percentage !== null && percentage > 0"
+            [class.price-negative]="comparisonRow && percentage !== null && percentage < 0"
+            [class.price-neutral]="comparisonRow && percentage === 0"
+          >
+            <th scope="row">{{ metric.label }}</th>
+            <td>{{ cardPrices[metric.key] ?? '—' }}</td>
+            <td>{{ cardPrices[metric.key + '-foil'] ?? '—' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <p
+      class="price-difference"
+      [class.price-positive]="percentage !== null && percentage > 0"
+      [class.price-negative]="percentage !== null && percentage < 0"
+      [class.price-neutral]="percentage === 0"
+    >
+      @if (percentage === null) {
+        Price difference unavailable.
+      } @else if (percentage === 0) {
+        No difference in price
+      } @else {
+        Selling at trend: {{ percentage > 0 ? '+' : '' }}{{ percentage.toFixed(2) }}%
+      }
+      @if (difference) {
+        <br />
+        Expected gain: {{ difference.gain > 0 ? '+' : '' }}{{ difference.gain.toFixed(2) }}
+      }
+    </p>
+  }
 </main>

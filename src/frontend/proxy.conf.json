@@ -1,5 +1,11 @@
 {
   "/healthCheck": {
     "target": "http://127.0.0.1:8000"
+  },
+  "/cardNames": {
+    "target": "http://127.0.0.1:8000"
+  },
+  "/cardPrices": {
+    "target": "http://127.0.0.1:8000"
   }
 }

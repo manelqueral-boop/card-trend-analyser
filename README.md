@@ -24,6 +24,8 @@ Run the backend and frontend in separate terminals from the repository root.
 npm.cmd --prefix src/frontend start
 ```
 
-Open http://localhost:4200 and click **Test api**. The Angular dev server proxies `GET /healthCheck` to FastAPI on port 8000. A successful request displays `Api is working`.
+Open http://localhost:4200 and type a card name, such as **Black Lotus**. After a short pause, Angular sends `GET /cardNames?q=Black%20Lotus` through its development proxy to FastAPI on port 8000. Select a suggestion to fill the search field.
+
+Card search reads from `data/cards.sqlite`. If the card catalog is missing, run `python data/extraction_scripts/import_mtg_cards.py` with `data/mtg/mtg_cards.json` in place to populate it.
 
 Run `npm.cmd --prefix src/frontend run build` to check the production frontend build.
